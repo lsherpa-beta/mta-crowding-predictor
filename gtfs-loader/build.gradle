@@ -1,0 +1,10 @@
+plugins { id "org.springframework.boot" }
+
+dependencies {
+  implementation project(":shared")
+  implementation "org.springframework.boot:spring-boot-starter"
+  implementation "org.springframework.boot:spring-boot-starter-jdbc"
+  runtimeOnly "org.postgresql:postgresql"
+
+  implementation "com.opencsv:opencsv:5.9"
+}

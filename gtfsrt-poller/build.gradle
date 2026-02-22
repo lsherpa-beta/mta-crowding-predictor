@@ -1,0 +1,14 @@
+plugins { id "org.springframework.boot" }
+
+dependencies {
+  implementation project(":shared")
+  implementation "org.springframework.boot:spring-boot-starter"
+  implementation "org.springframework.boot:spring-boot-starter-web"
+  implementation "org.springframework.boot:spring-boot-starter-data-redis"
+
+  implementation "software.amazon.awssdk:s3:2.27.21"
+  implementation "software.amazon.awssdk:auth:2.27.21"
+
+  implementation "org.mobilitydata:gtfs-realtime-bindings:0.0.8"
+  implementation "com.google.protobuf:protobuf-java:3.25.5"
+}

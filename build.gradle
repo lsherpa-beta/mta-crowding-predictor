@@ -1,0 +1,29 @@
+plugins {
+  id "java"
+  id "org.springframework.boot" version "${springBootVersion}" apply false
+  id "io.spring.dependency-management" version "${dependencyManagementVersion}" apply false
+}
+
+allprojects {
+  group = "com.sherpa.mta"
+  version = "0.1.0-SNAPSHOT"
+
+  repositories {
+    mavenCentral()
+  }
+}
+
+subprojects {
+  apply plugin: "java"
+  apply plugin: "io.spring.dependency-management"
+
+  java {
+    toolchain {
+      languageVersion = JavaLanguageVersion.of((findProperty("javaVersion") as String).toInteger())
+    }
+  }
+
+  tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+  }
+}

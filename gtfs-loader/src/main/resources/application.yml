@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: gtfs-loader
+
+  datasource:
+    url: ${POSTGRES_URL:jdbc:postgresql://localhost:5432/mta}
+    username: ${POSTGRES_USER:mta}
+    password: ${POSTGRES_PASS:mta}
+
+logging:
+  level:
+    root: INFO
+
+app:
+  gtfsZipPath: ${GTFS_ZIP:}

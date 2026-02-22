@@ -1,0 +1,9 @@
+rootProject.name = "mta-crowding-predictor"
+
+include(
+  "shared",
+  "api-service",
+  "gtfs-loader",
+  "gtfsrt-poller",
+  "state-builder"
+)

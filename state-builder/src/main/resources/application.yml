@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: state-builder
+
+  datasource:
+    url: ${POSTGRES_URL:jdbc:postgresql://localhost:5432/mta}
+    username: ${POSTGRES_USER:mta}
+    password: ${POSTGRES_PASS:mta}
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+app:
+  streams:
+    tripUpdates: stream:trip_updates
+    vehiclePositions: stream:vehicle_positions
+    alerts: stream:alerts
+
+  consumerGroup: state-builder
+  consumerName: ${CONSUMER_NAME:sb-1}
+
+logging:
+  level:
+    root: INFO
